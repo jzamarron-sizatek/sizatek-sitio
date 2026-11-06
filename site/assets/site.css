@@ -313,6 +313,15 @@
 
   /* ── multipágina ── */
   .links a.on{color:var(--concha);border-bottom:1px solid var(--luz);padding-bottom:2px}
+  /* Con «Contratar» (nov-2026) el menú tiene un enlace más: el logo ya no se
+     encoge, los enlaces no se parten en dos renglones y, mientras no cabe todo
+     en una línea (menos de ~1256 px), sale el menú como en tableta. */
+  .nav .brand{flex-shrink:0}
+  .links a{white-space:nowrap}
+  @media (max-width:1260px){
+    .links,.nav-cta .btn-ghost{display:none}
+    .menu-btn{display:inline-flex}
+  }
   .page-head{padding:clamp(40px,6vw,72px) 0 0}
   .page-head h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,54px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 0}
   section.tight{padding-top:clamp(36px,5vw,56px)}

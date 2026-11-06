@@ -1,0 +1,57 @@
+/* Sizatek — Contratar en línea (formulario de pre-registro). Usa las variables
+   y el asistente (.wiz-*) de site.css; aquí solo va lo del formulario. */
+.cf{display:grid;gap:18px}
+.cf fieldset{margin:0;padding:16px clamp(14px,2vw,20px) 18px;border:1px solid var(--concha-08);border-radius:var(--r);background:var(--noche);display:grid;gap:12px;min-width:0}
+.cf legend{padding:0 8px;font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:.02em}
+.cf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cf-campo{display:grid;gap:6px;min-width:0}
+.cf-campo.ancho{grid-column:1/-1}
+.cf-campo>span{font-size:13.5px;color:var(--concha-70)}
+.cf-campo i,.cf-op{font-style:normal;color:var(--concha-45);font-size:12.5px}
+.cf-campo input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--concha-15);background:var(--noche-2);color:var(--concha);font:inherit;font-size:16px}
+.cf-campo input:focus{outline:none;border-color:var(--luz);box-shadow:0 0 0 3px rgba(27,231,255,.15)}
+.cf-campo small{color:var(--concha-45);font-size:12.5px}
+.cf-err{font-style:normal;color:#ff8a8a;font-size:13px;min-height:0}
+.cf-err:empty{display:none}
+.cf-fila{display:flex;flex-wrap:wrap;gap:10px}
+.cf-radio{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--concha-15);cursor:pointer;font-size:15px}
+.cf-radio:has(input:checked){border-color:var(--luz);background:rgba(27,231,255,.08)}
+.cf-radio input{accent-color:var(--luz);margin:0}
+.cf-archivo{position:relative;display:grid;gap:4px;padding:16px;border-radius:12px;border:1px dashed var(--concha-15);background:var(--noche-2);cursor:pointer;min-width:0}
+.cf-archivo:hover{border-color:rgba(79,179,181,.6)}
+.cf-archivo.listo{border-style:solid;border-color:rgba(27,231,255,.55)}
+.cf-archivo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.cf-archivo b{font-family:var(--display);font-weight:500;font-size:14.5px}
+.cf-archivo small{color:var(--concha-45);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;flex-wrap:wrap}
+.cf-check input{accent-color:var(--luz);width:18px;height:18px;margin-top:3px}
+.cf-check a,.cf-link{color:var(--luz);text-decoration:underline;text-underline-offset:3px}
+.cf-check .cf-err{flex-basis:100%}
+.cf-link{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.cf-trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-resumen{display:flex;flex-wrap:wrap;gap:8px}
+.cf-resumen span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--concha);padding:8px 12px;border-radius:999px;border:1px solid rgba(27,231,255,.35);background:rgba(27,231,255,.06)}
+.cf-enviar{display:grid;gap:10px;justify-items:start}
+.cf-enviar .btn[disabled]{opacity:.55;pointer-events:none}
+.cf-texto{margin:0;color:var(--concha-70);font-size:15px}
+.cf-titulo{margin:0;font-family:var(--display);font-weight:500;font-size:clamp(20px,2.6vw,28px);line-height:1.2}
+.cf-sub{margin:4px 0 0;color:var(--concha-70);font-size:14px}
+.wiz-opts.cf-planes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.wiz-opts.cf-planes .wiz-opt{flex-direction:column;align-items:flex-start}
+/* Ubicación del domicilio: botones, mapa (Leaflet) y el pin. */
+.cf-ubica{display:grid;gap:10px}
+.cf-boton{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--concha-15);background:none;color:var(--concha);font:inherit;font-size:15px;cursor:pointer}
+.cf-boton:hover{border-color:rgba(79,179,181,.6)}
+.cf-coords{font-size:14px}
+.cf-mapa{height:min(55vh,360px);border-radius:12px;overflow:hidden;border:1px solid var(--concha-15);background:var(--noche-3)}
+.cf-mapa .leaflet-control-attribution{font-size:10px}
+.cf-pin span{position:absolute;left:3px;top:0;width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--luz);border:3px solid var(--noche);box-shadow:0 0 0 2px var(--luz),0 6px 14px rgba(0,0,0,.55)}
+.cf-check>span{flex:1;min-width:0}
+.cf-mapa .leaflet-control-layers{background:rgba(5,11,26,.85);color:var(--concha);border:1px solid var(--concha-15);border-radius:10px;font-family:var(--body);font-size:13px}
+.cf-mapa .leaflet-control-layers-expanded{padding:6px 10px}
+.cf-mapa .leaflet-control-layers label{display:flex;align-items:center;gap:4px;margin:2px 0}
+.cf-mapa .leaflet-control-layers-separator,.cf-mapa .leaflet-control-layers-overlays{display:none}
+.cf-mapa .leaflet-control-layers-expanded{padding:4px 10px}
+.cf-mapa .leaflet-control-layers-base{display:flex;gap:12px}
+/* site.css le da relleno a todo <section>; la lista de capas de Leaflet es uno. */
+.cf-mapa .leaflet-control-layers-list{padding:0;margin:0}
