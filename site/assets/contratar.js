@@ -111,11 +111,24 @@
 
   var ans={},idx=0,elegido=null,datos={persona:'',identificacion:'ine'},archivos={},enviado=null;
 
+  /* Desde Paquetes («AGENDAR MI INSTALACIÓN», nov-2026): /contratar/?paquete=familiar
+     llega con el paquete ya escogido. Se salta el cuestionario (ya escogió):
+     localidad -> paquete -> datos. «Te ayudamos a escoger» lo regresa a las
+     preguntas. Si el paquete no existe en su localidad (GAMER en Janos), se
+     le dice y se deja el más alto que sí hay. */
+  var atajo=null;
+  try{
+    var q=new URLSearchParams(location.search).get('paquete');
+    ['casa','negocio'].forEach(function(t){PLANES[t].forEach(function(p){if(p.slug===q)atajo={tipo:t,slug:q};});});
+    if(atajo){ans.lugar=Q.lugar.opts.filter(function(o){return o.k===atajo.tipo;})[0];elegido=atajo.slug;}
+  }catch(e){atajo=null;}
+
   function loc(){return ans.localidad?locDe(ans.localidad.k):null;}
   function tipo(){return ans.lugar?ans.lugar.k:'casa';}
   function pasos(){
     var p=['localidad'];
     if(!ans.localidad||loc().otra)return p.concat(['fin']);
+    if(atajo)return p.concat(['paquete','datos']);
     p.push('lugar');
     if(ans.lugar)p=p.concat(FLOW[tipo()]);
     return p.concat(['paquete','datos']);
@@ -155,7 +168,7 @@
     body.querySelectorAll('.wiz-opt').forEach(function(b){b.addEventListener('click',function(){
       var o=q.opts[+b.dataset.i],antes=ans[key];ans[key]=o;
       /* Cambiar de localidad o de casa/negocio cambia los paquetes: se olvida la elección. */
-      if((key==='localidad'||key==='lugar')&&(!antes||antes.k!==o.k))elegido=null;
+      if((key==='localidad'||key==='lugar')&&(!antes||antes.k!==o.k))elegido=atajo?atajo.slug:null;
       b.classList.add('sel');setTimeout(function(){idx++;render();},180);});});
   }
 
@@ -176,23 +189,30 @@
   }
 
   function paquete(){
-    var L=loc(),t=tipo(),s=sugerencia(),permitidos=planesDe(L,t);
-    if(!elegido||!permitidos.some(function(p){return p.slug===elegido;}))elegido=s.plan.slug;
+    var L=loc(),t=tipo(),s=atajo?null:sugerencia(),permitidos=planesDe(L,t),noHay=null;
+    if(!elegido||!permitidos.some(function(p){return p.slug===elegido;})){
+      if(atajo&&elegido){noHay=PLANES[t].filter(function(x){return x.slug===elegido;})[0];elegido=permitidos[permitidos.length-1].slug;}
+      else elegido=s?s.plan.slug:permitidos[0].slug;
+    }
     var p=permitidos.filter(function(x){return x.slug===elegido;})[0];
     var aviso='';
     if(L.max)aviso='<p class="wiz-aviso">En '+L.l+' por ahora ofrecemos '+permitidos.map(function(x){return x.n+' ('+x.mb+' megas)';}).join(' y ')+'. '+
-      (s.tope?'Por lo que nos dijiste te convendría '+s.ideal.n+' ('+s.ideal.mb+' megas); en '+L.l+' el más alto es '+s.plan.n+'. ':'')+
+      (noHay?'El paquete '+noHay.n+' ('+noHay.mb+' megas) no está disponible en '+L.l+'; te dejamos '+p.n+', el más alto que hay ahí. ':'')+
+      (s&&s.tope?'Por lo que nos dijiste te convendría '+s.ideal.n+' ('+s.ideal.mb+' megas); en '+L.l+' el más alto es '+s.plan.n+'. ':'')+
       'La instalación en '+L.l+' es de '+pesos(L.inst)+' por ser localidad foránea.</p>';
     var lista='<div class="wiz-opts cf-planes">'+permitidos.map(function(x){
-      return '<button type="button" class="wiz-opt'+(x.slug===elegido?' sel':'')+'" data-slug="'+x.slug+'"><b>'+x.n+' · '+x.mb+' megas</b><small>'+pesos(x.p)+' recarga mensual · instalación '+pesos(instDe(L,x))+(x.slug===s.plan.slug?' · sugerido':'')+'</small></button>';
+      return '<button type="button" class="wiz-opt'+(x.slug===elegido?' sel':'')+'" data-slug="'+x.slug+'"><b>'+x.n+' · '+x.mb+' megas</b><small>'+pesos(x.p)+' recarga mensual · instalación '+pesos(instDe(L,x))+(s&&x.slug===s.plan.slug?' · sugerido':'')+'</small></button>';
     }).join('')+'</div>';
-    swap('<div class="wiz-res"><p class="eyebrow">'+(p.slug===s.plan.slug?'Paquete sugerido':'Tu paquete')+'</p>'+
+    var ayuda=atajo?'<button type="button" class="wiz-again" id="cfAyuda">¿No sabes cuál? Te ayudamos a escoger</button>':'';
+    swap('<div class="wiz-res"><p class="eyebrow">'+(s&&p.slug===s.plan.slug?'Paquete sugerido':'Tu paquete')+'</p>'+
       tarjetaPlan(p,t,instDe(L,p),'<button type="button" class="btn btn-luz" id="cfSeguir">Continuar con mis datos</button>')+aviso+
       '<div class="wiz-sum">'+resumen().map(function(r){return '<span>'+esc(r.pregunta)+': '+esc(r.respuesta)+'</span>';}).join('')+'</div>'+
-      '<p class="cf-sub">Puedes escoger otro paquete:</p>'+lista+
-      '<p class="legal">Acceso a Internet Fijo Prepago. Vigencia del saldo: 30 días. Velocidad mínima garantizada: 10% de la velocidad contratada, de bajada y de subida. Sin plazo mínimo de permanencia. Un equipo terminal incluido, en comodato. IVA incluido. Sujeto a cobertura y factibilidad técnica. Esta sugerencia es orientativa; la contratación va por el folio inscrito ante el IFT.</p></div>');
+      '<p class="cf-sub">Puedes escoger otro paquete:</p>'+lista+ayuda+
+      '<p class="legal">Acceso a Internet Fijo Prepago. Vigencia del saldo: 30 días. Velocidad mínima garantizada: 10% de la velocidad contratada, de bajada y de subida. Sin plazo mínimo de permanencia. Un equipo terminal incluido, en comodato. IVA incluido. Sujeto a cobertura y factibilidad técnica. '+(s?'Esta sugerencia es orientativa; la':'La')+' contratación va por el folio inscrito ante el IFT.</p></div>');
     body.querySelectorAll('.cf-planes .wiz-opt').forEach(function(b){b.addEventListener('click',function(){elegido=b.dataset.slug;paquete();});});
     document.getElementById('cfSeguir').addEventListener('click',function(){idx++;render();});
+    var b=document.getElementById('cfAyuda');
+    if(b)b.addEventListener('click',function(){atajo=null;elegido=null;idx=pasos().indexOf(FLOW[tipo()][0]);render();});
   }
 
   /* ---------- Formulario ---------- */
@@ -421,11 +441,11 @@
     if(form.sitio_web&&form.sitio_web.value)return;
     var malo=revisar();if(malo)return marcarError(malo[0],malo[1]);
     boton.disabled=true;estado.textContent='Preparando tus documentos…';
-    var t=tipo(),s=sugerencia(),nombres=necesarios();
+    var t=tipo(),s=atajo?null:sugerencia(),nombres=necesarios();
     Promise.all(nombres.map(function(n){return achicar(archivos[n]);})).then(function(listos){
       for(var i=0;i<listos.length;i++){if(listos[i].size>MAX_MB*1024*1024){throw {campo:nombres[i],error:'Este archivo pesa más de '+MAX_MB+' MB.'};}}
       var fd=new FormData();
-      var campos={tipo:t,localidad:loc().id,paquete:elegido,paqueteSugerido:s.plan.slug,persona:t==='negocio'?datos.persona:'',
+      var campos={tipo:t,localidad:loc().id,paquete:elegido,paqueteSugerido:s?s.plan.slug:'',persona:t==='negocio'?datos.persona:'',
         identificacion:t==='casa'?datos.identificacion:'',cedula:datos.cedula,nombre:datos.nombre,calle:datos.calle,numero:datos.numero,
         colonia:datos.colonia,cp:datos.cp,entreCalles:datos.entreCalles,referencias:datos.referencias,lat:datos.lat,lng:datos.lng,
         telefono:datos.telefono,email:datos.email,refNombre:datos.refNombre,refTelefono:datos.refTelefono,acepto:'si',
