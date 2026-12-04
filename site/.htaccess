@@ -18,6 +18,11 @@ RewriteRule ^(internet-rapido-para-hogares-y-empresas-sizatek/)?mi-cuenta(/.*)?$
 RewriteRule ^aviso-de-privacidad-2/?$ /legales/aviso-de-privacidad/ [R=301,L]
 # El PDF viejo del aviso (2024) manda al vigente
 RewriteRule ^wp-content/uploads/2024/07/aviso-de-privacidad\.pdf$ /legales/aviso-de-privacidad/aviso-de-privacidad.pdf [R=301,L]
+# Documentos legales con la razón social S.A. de C.V. (dic-2026): viven en /legales/documentos/
+# y se publican desde git. Las ligas viejas de 2024 mandan ahí. OJO: el nginx de HostPapa entrega
+# directo un archivo que existe sin pasar por aquí; esta regla funciona cuando el PDF viejo se borra
+# del servidor (cPanel > Administrador de archivos > public_html/wp-content/uploads/2024/07 y /10).
+RewriteRule ^wp-content/uploads/2024/(?:07|10)/(terminos-y-condiciones_sizatek|gestion-de-trafico|especificaciones-y-alcances-de-paquetes-internet-comercial|lineamientos-informacion-transparente-sizatek|caracteristicas-especificaciones-y-alcance-de-los-paquetes-residenciales-sizatek-1|caracteristicas-especificaciones-y-alcance-de-los-paquetes-comerciales-sizatek|codigo-practicas-comerciales_-sizatek_vf|colaboracin-en-materia-de-seguridad-y-justicia_sizatek|consulta-tarifas-vigentes)\.pdf$ /legales/documentos/$1.pdf [R=301,L]
 RewriteRule ^tet/?$ / [R=301,L]
 # WordPress ya no existe aquí
 RewriteRule ^(wp-admin|wp-login\.php|wp-json|xmlrpc\.php|wp-includes)(/.*)?$ - [G,L]

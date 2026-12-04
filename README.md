@@ -27,3 +27,21 @@ lo pasa a MikroWisp como pre-registro. Aquí no se guarda nada (el sitio no corr
 - El mapa es Leaflet servido desde `assets/vendor/leaflet/` (el mismo de la app). Imágenes satelitales de Esri;
   con una llave de ArcGIS se pone su dirección en `data-satelite` del `#wiz`.
 - Ver `docs/claude/preregistro-web.md` en `modem-provisioning-app`.
+
+## Documentos legales (razón social SIZATEK SPECTRUM, S.A. DE C.V., dic-2026)
+
+- **`site/legales/documentos/`**: los PDF propios de Sizatek (términos y condiciones, gestión de tráfico,
+  especificaciones, lineamientos de información transparente, características residenciales y comerciales,
+  código de prácticas comerciales, colaboración en seguridad y justicia, índice de tarifas). Se publican desde
+  git y el pie de todas las páginas apunta aquí. El 4-dic-2026 se corrigió en ellos «S.A.S.» → «S.A.» sin
+  rehacerlos: mismo texto, mismas páginas, misma letra (se quitó la «S.» y se recorrió el resto del renglón).
+- **Las ligas viejas** (`wp-content/uploads/2024/07|10/...`) mandan aquí con un 301 de `.htaccess`. **OJO:** el
+  nginx de HostPapa entrega directo un archivo que existe y no pasa por `.htaccess`; el 301 solo funciona si el
+  PDF viejo se borra del servidor (cPanel → Administrador de archivos). Igual con el aviso de 2024.
+- **Aviso de privacidad**: la página `legales/aviso-de-privacidad/` es la fuente. Su PDF se imprime de ella con
+  `python3 herramientas/aviso-pdf.py` (toma la razón social y la fecha de «Fecha de última actualización…» de la
+  página). `herramientas/` no se publica.
+- **No se editan los documentos oficiales**: título de concesión (lo emite el regulador), contrato de adhesión
+  602 (registrado en Profeco), acuerdo del Distintivo Digital Profeco, carta de derechos de los usuarios y los
+  formatos de información simplificada de cada tarifa (`wp-content/uploads/2026/09/`, los genera el registro de
+  tarifas). Esos se reemplazan con la versión nueva que dé la autoridad.
