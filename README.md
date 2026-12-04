@@ -45,3 +45,8 @@ lo pasa a MikroWisp como pre-registro. Aquí no se guarda nada (el sitio no corr
   602 (registrado en Profeco), acuerdo del Distintivo Digital Profeco, carta de derechos de los usuarios y los
   formatos de información simplificada de cada tarifa (`wp-content/uploads/2026/09/`, los genera el registro de
   tarifas). Esos se reemplazan con la versión nueva que dé la autoridad.
+- **Distintivo Digital Profeco: QUITADO del sitio el 4-dic-2026** (estaba a nombre de la S.A.S.; Jose lo está
+  actualizando en Profeco). Estaba en el pie de todas las páginas (sello con `assets/distintivo-profeco.png`,
+  que se conserva, y una liga en «Mi Portal Sizatek» y otra en «Legales») y en la página Legales. Liga de
+  consulta vieja: `distintivodigital.profeco.gob.mx/consulta/DA25MW83091124`. Al tener el nuevo, se ponen de
+  nuevo con la liga y el acuerdo nuevos (ver el commit que lo quitó).
