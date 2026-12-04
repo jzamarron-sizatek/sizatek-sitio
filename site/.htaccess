@@ -16,17 +16,23 @@ RewriteRule ^(internet-rapido-para-hogares-y-empresas-sizatek/)?encuentra-tu-paq
 RewriteRule ^prueba-tu-velocidad/?$ /velocidad/ [R=301,L]
 RewriteRule ^(internet-rapido-para-hogares-y-empresas-sizatek/)?mi-cuenta(/.*)?$ https://clientes.sizatek.com/cliente/login [R=301,L]
 RewriteRule ^aviso-de-privacidad-2/?$ /legales/aviso-de-privacidad/ [R=301,L]
-# El PDF viejo del aviso (2024) manda al vigente
-RewriteRule ^wp-content/uploads/2024/07/aviso-de-privacidad\.pdf$ /legales/aviso-de-privacidad/aviso-de-privacidad.pdf [R=301,L]
-# Documentos legales con la razón social S.A. de C.V. (dic-2026): viven en /legales/documentos/
-# y se publican desde git. Las ligas viejas de 2024 mandan ahí. OJO: el nginx de HostPapa entrega
-# directo un archivo que existe sin pasar por aquí; esta regla funciona cuando el PDF viejo se borra
-# del servidor (cPanel > Administrador de archivos > public_html/wp-content/uploads/2024/07 y /10).
-RewriteRule ^wp-content/uploads/2024/(?:07|10)/(terminos-y-condiciones_sizatek|gestion-de-trafico|especificaciones-y-alcances-de-paquetes-internet-comercial|lineamientos-informacion-transparente-sizatek|caracteristicas-especificaciones-y-alcance-de-los-paquetes-residenciales-sizatek-1|caracteristicas-especificaciones-y-alcance-de-los-paquetes-comerciales-sizatek|codigo-practicas-comerciales_-sizatek_vf|colaboracin-en-materia-de-seguridad-y-justicia_sizatek|consulta-tarifas-vigentes)\.pdf$ /legales/documentos/$1.pdf [R=301,L]
 RewriteRule ^tet/?$ / [R=301,L]
 # WordPress ya no existe aquí
 RewriteRule ^(wp-admin|wp-login\.php|wp-json|xmlrpc\.php|wp-includes)(/.*)?$ - [G,L]
 RewriteRule ^wp-content/(?!uploads/).*$ - [G,L]
+
+# ── Documentos legales viejos (wp-content/uploads/2024) ──
+# Los PDF legales vigentes viven en /legales/documentos/ (razón social S.A. de C.V., dic-2026) y se
+# publican desde git. Las ligas viejas de 2024 mandan ahí, exista o no el PDF viejo en el servidor.
+# Van con RedirectMatch y NO con RewriteRule a propósito: dentro de wp-content/uploads/ el servidor
+# de HostPapa no corre ninguna RewriteRule de este archivo (ni la de https/www de arriba). No es un
+# .htaccess nuestro, viene de su configuración. RedirectMatch sí se aplica en las subcarpetas.
+# Prueba: https://sizatek.com/wp-content/uploads/2024/10/terminos-y-condiciones_sizatek.pdf → 301.
+RedirectMatch 301 ^/wp-content/uploads/2024/07/aviso-de-privacidad\.pdf$ https://sizatek.com/legales/aviso-de-privacidad/aviso-de-privacidad.pdf
+RedirectMatch 301 ^/wp-content/uploads/2024/(?:07|10)/(terminos-y-condiciones_sizatek|gestion-de-trafico|especificaciones-y-alcances-de-paquetes-internet-comercial|lineamientos-informacion-transparente-sizatek|caracteristicas-especificaciones-y-alcance-de-los-paquetes-residenciales-sizatek-1|caracteristicas-especificaciones-y-alcance-de-los-paquetes-comerciales-sizatek|codigo-practicas-comerciales_-sizatek_vf|colaboracin-en-materia-de-seguridad-y-justicia_sizatek|consulta-tarifas-vigentes)\.pdf$ https://sizatek.com/legales/documentos/$1.pdf
+# Copias más viejas de los mismos documentos (con «S.A.S.»): sin liga en el sitio, pero públicas
+RedirectMatch 301 ^/wp-content/uploads/2024/07/terminos-y-condiciones-de-uso-de-la-pagina-web-de-sizatek-spectrum2\.pdf$ https://sizatek.com/legales/documentos/terminos-y-condiciones_sizatek.pdf
+RedirectMatch 301 ^/wp-content/uploads/2024/(?:07/lineamientos-de-informacin-transparente|10/lineamientos-informacion-transparente_sizatek-2)\.pdf$ https://sizatek.com/legales/documentos/lineamientos-informacion-transparente-sizatek.pdf
 
 # El sitio es estático: ningún PHP se ejecuta aquí (21-oct-2026, PHP2Shell,
 # CVE-2026-109618/109619). Cubre también los restos del WordPress viejo que se

@@ -35,9 +35,13 @@ lo pasa a MikroWisp como pre-registro. Aquí no se guarda nada (el sitio no corr
   código de prácticas comerciales, colaboración en seguridad y justicia, índice de tarifas). Se publican desde
   git y el pie de todas las páginas apunta aquí. El 4-dic-2026 se corrigió en ellos «S.A.S.» → «S.A.» sin
   rehacerlos: mismo texto, mismas páginas, misma letra (se quitó la «S.» y se recorrió el resto del renglón).
-- **Las ligas viejas** (`wp-content/uploads/2024/07|10/...`) mandan aquí con un 301 de `.htaccess`. **OJO:** el
-  nginx de HostPapa entrega directo un archivo que existe y no pasa por `.htaccess`; el 301 solo funciona si el
-  PDF viejo se borra del servidor (cPanel → Administrador de archivos). Igual con el aviso de 2024.
+- **Las ligas viejas** (`wp-content/uploads/2024/07|10/...`, más las copias aún más viejas, sin liga, de términos y
+  de lineamientos) mandan aquí con un 301 del `.htaccess`, exista o no el PDF viejo en el servidor. Igual el aviso
+  de 2024. **OJO:** van con `RedirectMatch`, no con `RewriteRule`. Dentro de `wp-content/uploads/` el servidor de
+  HostPapa no corre ninguna `RewriteRule` del `.htaccess` principal (ni la de https/www). Ahí no hay `.htaccess`:
+  viene de su configuración. El resto del `.htaccess` sí aplica, y `RedirectMatch` también. Se comprobó en un
+  Apache local (dic-2026): con `RewriteRule` salía lo mismo que en el servidor (404 en los PDF borrados, 200 en
+  las copias viejas). Toda redirección nueva dentro de `wp-content/uploads/` va con `RedirectMatch`.
 - **Aviso de privacidad**: la página `legales/aviso-de-privacidad/` es la fuente. Su PDF se imprime de ella con
   `python3 herramientas/aviso-pdf.py` (toma la razón social y la fecha de «Fecha de última actualización…» de la
   página). `herramientas/` no se publica.
